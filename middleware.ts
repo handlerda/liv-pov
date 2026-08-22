@@ -17,12 +17,19 @@ export async function middleware(request: NextRequest) {
   const valid = await verifySessionToken(token);
 
   if (!valid) {
-    // Relative Location so the browser resolves it against the public domain.
-    // request.nextUrl carries the internal host:port behind a proxy (Railway),
-    // which would otherwise redirect users to localhost:8080.
-    const location =
-      pathname === "/" ? "/login" : `/login?next=${encodeURIComponent(pathname)}`;
-    return new NextResponse(null, { status: 307, headers: { Location: location } });
+    // Build the redirect from the FORWARDED host/proto that the proxy (Railway)
+    // sets to the real public domain. request.nextUrl carries the internal
+    // host:port behind the proxy, which would redirect users to localhost:8080.
+    const proto =
+      request.headers.get("x-forwarded-proto") ??
+      request.nextUrl.protocol.replace(":", "");
+    const host =
+      request.headers.get("x-forwarded-host") ??
+      request.headers.get("host") ??
+      request.nextUrl.host;
+    const loginUrl = new URL(`${proto}://${host}/login`);
+    if (pathname !== "/") loginUrl.searchParams.set("next", pathname);
+    return NextResponse.redirect(loginUrl);
   }
 
   return NextResponse.next();

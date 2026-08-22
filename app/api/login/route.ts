@@ -17,16 +17,18 @@ export async function POST(request: Request) {
     );
   }
 
+  // Use RELATIVE Location headers so the browser resolves them against the public
+  // domain. Behind a proxy (e.g. Railway), request.url is the internal host:port,
+  // so building absolute redirects from it sends users to localhost:8080.
   if (password !== expected) {
-    const url = new URL("/login", request.url);
-    url.searchParams.set("error", "1");
-    if (next && next !== "/") url.searchParams.set("next", next);
-    return NextResponse.redirect(url, { status: 303 });
+    let location = "/login?error=1";
+    if (next && next !== "/") location += `&next=${encodeURIComponent(next)}`;
+    return new NextResponse(null, { status: 303, headers: { Location: location } });
   }
 
   const token = await createSessionToken();
   const safeNext = next.startsWith("/") ? next : "/";
-  const response = NextResponse.redirect(new URL(safeNext, request.url), { status: 303 });
+  const response = new NextResponse(null, { status: 303, headers: { Location: safeNext } });
   response.cookies.set(SESSION_COOKIE, token, {
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",

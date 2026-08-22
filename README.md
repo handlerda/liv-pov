@@ -1,19 +1,27 @@
-# NewCo: Technical POV (MarginWise)
+# NewCo — A Technical POV
 
-A private, password-gated portal that lays out MarginWise's technical + commercial point of view for
-**NewCo**, prepared for Liv. Built as a Next.js app so it can be hosted on Railway via GitHub.
+A private, password-gated **single-page technical brief** — Davis Handler's point of view on how he'd build
+NewCo — prepared for Liv. Built as a Next.js app so it can be hosted on Railway via GitHub.
 
-- **Overview**: the POV in one screen + the diagram legend / `[DH]` convention
-- **Service Layer**: Concierge Orchestration built on **Front** (Pillar II)
-- **Inventory Access**: the GDS / host-agency / PCC / negotiated-rate path to API-driven inventory (Pillar I)
-- **Architecture**: API-first, mapped to the four surfaces / three pillars
-- **Approach**: first-90-days sequencing + discussion agenda
+The brief (one scrolling page with a sticky scrollspy nav):
+
+- **Thesis** — build NewCo as an SDK + API + hosted pages (not a native app); the two bets to de-risk
+- **Experience** — a Polymarket-style mockup of the white-label member experience (Desktop / iPhone toggle),
+  every region annotated with the SDK / API surface that renders it
+- **Architecture** — API-first, mapped to the four surfaces / three pillars
+- **Service SDK** — Concierge Orchestration as a Front SDK loop (Chat SDK, Core API, webhooks, Plugin SDK)
+- **GDS APIs** — host-agency / PCC / negotiated-rate path to API-driven inventory (Amadeus, Sabre, NDC, EPS)
+- **Approach** — first-90-days sequencing + open questions
 
 ## Stack
 
 Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS v4. Content is typed data under `data/`
-rendered through presentational components; diagrams are hand-rolled SVG (`components/ArchFlow.tsx`,
-`components/Timeline.tsx`). No component or charting libraries.
+rendered through presentational components. Diagrams use **React Flow** (`@xyflow/react`) via
+`components/FlowDiagram.tsx`; the sequencing timeline and the hero stack are lightweight CSS
+(`components/Timeline.tsx`, `components/HeroStack.tsx`). Fonts: Fraunces + Inter (`next/font`).
+
+The brief is **desktop-first**: on phones it shows a "Best viewed on desktop" card (the login page stays
+fully responsive).
 
 ## Local development
 
@@ -29,7 +37,7 @@ npm run dev                  # http://localhost:3000
 
 | Variable | Purpose |
 | --- | --- |
-| `SITE_PASSWORD` | The password you share with Liv to unlock the portal. |
+| `SITE_PASSWORD` | The password you share with Liv to unlock the brief. |
 | `SITE_SESSION_SECRET` | Secret used to sign the session cookie. Generate with `openssl rand -hex 32`. |
 | `PORT` | Set automatically by Railway; falls back to `3000` locally. |
 
@@ -45,5 +53,6 @@ The login gate lives in `middleware.ts` + `lib/auth.ts` (HMAC-signed cookie, Edg
 
 ## Notes
 
-- The company is referred to only as **"NewCo"** throughout (source material is confidential).
-- `[DH]` margin notes are Davis Handler's commentary. The diagram color legend is consistent across every diagram.
+- The company is referred to only as **"NewCo"** (source material is confidential). The Polymarket mockup uses
+  the Polymarket name/branding purely as a visual reference for the member experience.
+- `[DH]` orange callouts are Davis's own notes. Diagram node colors follow one legend, shown under the thesis.

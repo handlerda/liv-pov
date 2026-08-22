@@ -17,10 +17,12 @@ export async function middleware(request: NextRequest) {
   const valid = await verifySessionToken(token);
 
   if (!valid) {
-    const url = request.nextUrl.clone();
-    url.pathname = "/login";
-    url.searchParams.set("next", pathname);
-    return NextResponse.redirect(url);
+    // Relative Location so the browser resolves it against the public domain.
+    // request.nextUrl carries the internal host:port behind a proxy (Railway),
+    // which would otherwise redirect users to localhost:8080.
+    const location =
+      pathname === "/" ? "/login" : `/login?next=${encodeURIComponent(pathname)}`;
+    return new NextResponse(null, { status: 307, headers: { Location: location } });
   }
 
   return NextResponse.next();

@@ -1,0 +1,66 @@
+/*
+ * MarginWise brand tokens — sourced from deck.marginwise.ai.
+ * Tailwind v4 @theme block: each token auto-generates bg-/text-/border- utilities.
+ * Warm editorial light theme: mint + cream, no black sections.
+ */
+@theme {
+  /* Neutrals / text */
+  --color-ink: #111111;
+  --color-ink-soft: #2a2a2a;
+  --color-muted: #6e6e6e;
+  --color-line: rgba(0, 0, 0, 0.08);
+  --color-line-strong: rgba(0, 0, 0, 0.14);
+
+  /* Surfaces */
+  --color-paper: #fbfbfb;
+  --color-card: #ffffff;
+
+  /* Brand mints */
+  --color-mint-1: #d6f4de;
+  --color-mint-2: #e9faee;
+  --color-mint-3: #f4fdf6;
+
+  /* Creams */
+  --color-cream-1: #f1ece2;
+  --color-cream-2: #f8f3e8;
+  --color-cream-3: #fbf8f0;
+
+  /* Accent + diagram highlight palette */
+  --color-yellow: #fcef8c;
+  --color-hl-blue: #bfe2ff;
+  --color-hl-peach: #ffd8b5;
+  --color-hl-pink: #ffc9d6;
+  --color-hl-mint: #b9efc9;
+  --color-hl-lilac: #dcd4ff;
+
+  /* Semantic diagram colors (used by ArchFlow node kinds) */
+  --color-api: #1971c2;        /* blue — API surfaces customers consume */
+  --color-api-fill: #d0ebff;
+  --color-pro: #e67700;        /* orange — Professional Services / [DH] */
+  --color-pro-fill: #fff3bf;
+  --color-build: #2b8a3e;      /* green — foundation / leverage */
+  --color-build-fill: #d3f9d8;
+  --color-ops: #868e96;        /* gray — internal / ops */
+  --color-ops-fill: #f1f3f5;
+  --color-engine: #7048e8;     /* purple — engine / LLM */
+  --color-engine-fill: #e5dbff;
+  --color-risk: #e03131;       /* red — critical risk */
+  --color-risk-fill: #ffe3e3;
+
+  /* Fonts (bound to next/font CSS variables with web-safe fallbacks) */
+  --font-heading: var(--font-fraunces), "Fraunces", Georgia, "Times New Roman", serif;
+  --font-body: var(--font-inter), "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  /* Radii */
+  --radius-card: 22px;
+  --radius-sm: 14px;
+  --radius-pill: 999px;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04), 0 6px 18px rgba(0, 0, 0, 0.06);
+  --shadow-md: 0 6px 28px rgba(0, 0, 0, 0.08), 0 2px 6px rgba(0, 0, 0, 0.04);
+  --shadow-lg: 0 30px 80px rgba(0, 0, 0, 0.1);
+
+  /* Container */
+  --container-page: 1180px;
+}

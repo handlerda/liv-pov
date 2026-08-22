@@ -1,0 +1,90 @@
+@import "tailwindcss";
+@import "../lib/theme.css";
+
+/* ---- Base ---- */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 96px;
+}
+
+body {
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Faint editorial grid texture, masked toward the center */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgba(0, 0, 0, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+  -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 40%, transparent 55%, black 100%);
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 40%, transparent 55%, black 100%);
+}
+
+/* ---- Typography helpers ---- */
+.font-heading {
+  font-family: var(--font-heading);
+  letter-spacing: -0.025em;
+  line-height: 1.05;
+}
+/* cursive removed globally — kept as a class alias so existing markup renders in the body font */
+.font-script {
+  font-family: var(--font-body);
+}
+
+.eyebrow {
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+.lead {
+  font-size: 1.16rem;
+  line-height: 1.55;
+  color: var(--color-ink-soft);
+}
+
+/* Section gradient backgrounds (echo the deck) */
+.bg-mint {
+  background:
+    radial-gradient(900px 500px at 90% 10%, #bfefce 0%, transparent 60%),
+    linear-gradient(165deg, #d6f4de 0%, #e9faee 55%, #f6fdf8 100%);
+}
+.bg-mint-soft {
+  background: linear-gradient(160deg, #e9faee 0%, #ffffff 75%);
+}
+.bg-cream {
+  background: linear-gradient(180deg, #f8f3e8 0%, #fbf8f0 80%);
+}
+
+/* Diagram edge labels sit on a white chip for legibility */
+.edge-label {
+  font-family: var(--font-body);
+  font-size: 10.5px;
+  font-weight: 500;
+  fill: var(--color-ink-soft);
+}
+
+@media print {
+  body::before { display: none; }
+  .no-print { display: none !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; animation: none !important; }
+}

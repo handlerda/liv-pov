@@ -45,8 +45,8 @@ const ENDPOINTS: [string, string, string, string][] = [
 const LEVERAGE: [string, string, string][] = [
   ["Service / engagement layer", "Leverage", "Front: inbox, omnichannel, SLAs, supervision, audit, SDKs."],
   ["Aggregated inventory access", "Leverage", "Host agency + GDS/aggregator/NDC APIs under a PCC."],
-  ["Identity / SSO / provisioning", "Leverage", "OAuth2 / OIDC / SCIM via an IdP, not hand-rolled."],
-  ["Payments & contracting rails", "Leverage", "Processor + e-sign; you own the workflow, not the rails."],
+  ["Identity / SSO / provisioning", "Leverage", "OAuth2 / OIDC / SCIM via a managed IdP."],
+  ["Payments & contracting rails", "Leverage", "Processor + e-sign; you own the workflow on top of their rails."],
   ["Provider Intelligence Graph", "Build · IP", "The system of record. Pillar I. The moat."],
   ["Concierge agent logic", "Build · IP", "Intake / matching / coordination reasoning over the graph."],
   ["Personalization + drop engine", "Build · IP", "Catalog pipeline, next-best-offer, drop mechanics. Pillar III."],
@@ -60,9 +60,9 @@ const PHASES = [
 
 const AGENDA = [
   "Where you are on the host-agency / accreditation question today, and whether any relationships are already warm.",
-  "How much of the service layer you'd build vs. buy, and whether Front fits the member + provider channels you have in mind.",
+  "How much of the service layer you’d build vs. buy, and whether Front fits the member + provider channels you have in mind.",
   "The SDK surface: which tenants would embed hosted pages vs. call the API directly, and what that implies for sequencing.",
-  "Where you think I'm wrong: what your operating experience says the first build should actually prove.",
+  "Where you think I’m wrong: what your operating experience says the first build should actually prove.",
 ];
 
 export default function BriefPage() {
@@ -93,12 +93,12 @@ export default function BriefPage() {
               <Eyebrow>Prepared for Liv · Confidential · Technical brief</Eyebrow>
             </div>
             <h1 className="font-heading font-bold text-ink text-[clamp(2.3rem,5.2vw,4.2rem)] max-w-[15ch] text-balance">
-              Build <span className="italic">NewCo</span> as an SDK, not an app.
+              Build <span className="italic">NewCo</span> as an SDK. The app comes later, if ever.
             </h1>
             <p className="lead mt-6 max-w-[640px]">
-              The thesis is right about the shape of the company. My POV is on the build: ship NewCo as{" "}
+              This is how I see it. Ship NewCo as{" "}
               <strong>headless infrastructure: an SDK + API + hosted pages</strong>, and de-risk the two
-              places this category dies by <em>leveraging</em> proven systems instead of writing them. Namely
+              places this category dies by <em>building on</em> proven systems instead of writing them. Namely
               the <strong>service layer</strong> (Front) and <strong>API-driven inventory</strong> (the GDS
               commercial path). No native app to build or maintain.
             </p>
@@ -126,8 +126,8 @@ export default function BriefPage() {
       <Section id="thesis">
         <SectionHeader
           eyebrow="The POV in one screen"
-          title="Two bets, de-risked by leverage, behind one API surface."
-          lead="Four surfaces, three pillars. The hardest, most failure-prone work sits in two of them. Both have a proven shortcut, and everything ships as SDK + API rather than an app."
+          title="Two bets, behind one API surface."
+          lead="Four surfaces, three pillars. The hardest, most failure-prone work sits in two of them. Both have a proven shortcut, and everything ships as an SDK + API."
         />
 
         <div className="grid md:grid-cols-2 gap-5 mt-10">
@@ -146,9 +146,9 @@ export default function BriefPage() {
             <h3 className="font-heading font-bold text-[1.28rem] text-ink mb-2">GDS APIs, via a host agency</h3>
             <p className="text-[0.94rem] text-ink-soft">
               §4.3 is right that accreditation + commercial standing + volume must be true at once. The fast
-              path isn&rsquo;t cold IATA/ARC. It&rsquo;s <strong>affiliating under a host agency</strong> to
-              inherit a PCC with negotiated fares that resolve through Amadeus/Sabre APIs in weeks. I&rsquo;ve
-              walked this before.
+              path is <strong>affiliating under a host agency</strong> to inherit a PCC with negotiated fares
+              that resolve through Amadeus/Sabre APIs in weeks. Cold IATA/ARC takes far longer. I’ve walked
+              this before.
             </p>
           </Card>
         </div>
@@ -159,7 +159,7 @@ export default function BriefPage() {
             <LegendKey className="mt-1" />
             <p className="text-[0.86rem] text-muted mt-4 flex items-center gap-2 flex-wrap">
               <span className="inline-flex items-center justify-center rounded-[6px] bg-pro text-white text-[0.66rem] font-bold px-1.5 py-0.5">DH</span>
-              The orange callouts are my own notes, where I&rsquo;d personally focus, and why.
+              The orange callouts are my own notes, where I’d personally focus, and why.
             </p>
           </Card>
         </div>
@@ -169,15 +169,15 @@ export default function BriefPage() {
       <Section id="experience" bg="mint-soft">
         <SectionHeader
           eyebrow="The experience"
-          title="What members actually see, rendered by the SDK, not an app."
-          lead="Same API underneath, tenant-branded on top. A live 'drops' feed and a white-label group-booking flow, delivered as an embeddable widget or a standalone microsite. Every numbered region below maps to the SDK / API surface that renders it."
+          title="What members actually see, rendered by the SDK."
+          lead="Same API underneath, tenant-branded on top. A live ‘drops’ feed and a white-label group-booking flow, delivered as an embeddable widget or a standalone microsite. Every numbered region below maps to the SDK / API surface that renders it."
         />
         <div className="mt-9 max-w-[960px]">
           <ExperienceMockup />
         </div>
         <DhNote>
-          This is the &ldquo;ditch the app&rdquo; recommendation made concrete. Every tile is gated by the
-          graph&rsquo;s access tiers (see the locked, tier-gated drop), and the group flow is exactly the kind
+          This is the “ditch the app” recommendation made concrete. Every tile is gated by the
+          graph’s access tiers (see the locked, tier-gated drop), and the group flow is exactly the kind
           of high-value booking that justifies building the flow before anything else.
         </DhNote>
       </Section>
@@ -187,7 +187,7 @@ export default function BriefPage() {
         <SectionHeader
           eyebrow="Architecture"
           title="API-first. The public API is the product; SDKs and hosted pages consume it."
-          lead="Every surface in the thesis is a client of one API. That's what lets member pages, the admin console, provider tooling, and each enterprise tenant share the same graph, concierge layer, and engine, with no native app in the critical path."
+          lead="Every surface in the thesis is a client of one API. That’s what lets member pages, the admin console, provider tooling, and each enterprise tenant share the same graph, concierge layer, and engine, with no native app in the critical path."
         />
         <div className="mt-8">
           <FlowDiagram
@@ -199,8 +199,8 @@ export default function BriefPage() {
         </div>
         <DhNote>
           Everything blue is a surface someone consumes; everything below the API line is the real work.
-          Professional Services (orange) is how each enterprise tenant gets integrated, a revenue line, not
-          just a cost.
+          Professional Services (orange) is how each enterprise tenant gets integrated, and a revenue line in
+          its own right.
         </DhNote>
 
         {/* Interim recommendation: ditch the app */}
@@ -213,18 +213,18 @@ export default function BriefPage() {
             Ditch the app. Ship a white-label booking flow via SDK or microsite.
           </h3>
           <p className="text-[0.96rem] text-ink-soft mt-3 max-w-[760px]">
-            Don&rsquo;t sink months into <strong>Safari Portal</strong> (or any native app) before the
+            Don’t sink months into <strong>Safari Portal</strong> (or any native app) before the
             platform exists. For live demand, <strong>groups especially</strong>, deliver a custom
             white-label booking flow two ways off the same API: an <strong>embeddable SDK widget</strong> that
-            drops into a tenant&rsquo;s own site, or a <strong>standalone branded microsite</strong>. Live in
+            drops into a tenant’s own site, or a <strong>standalone branded microsite</strong>. Live in
             weeks, no app-store cycle, per-tenant branding, and it doubles as the first real consumer of the
-            Experiences + Proposals APIs. A native app, if it&rsquo;s ever justified, is a later client of the
-            same surface, not a prerequisite.
+            Experiences + Proposals APIs. A native app, if it’s ever justified, is a later client of the
+            same surface.
           </p>
           <div className="flex flex-wrap gap-2.5 mt-4">
             <span className="inline-flex items-center gap-2 rounded-[999px] bg-card border border-line px-3.5 py-1.5 text-[0.8rem] text-ink-soft">
               <span className="h-2 w-2 rounded-full" style={{ background: "var(--color-api)" }} />
-              SDK widget: embed in a tenant&rsquo;s site
+              SDK widget: embed in a tenant’s site
             </span>
             <span className="inline-flex items-center gap-2 rounded-[999px] bg-card border border-line px-3.5 py-1.5 text-[0.8rem] text-ink-soft">
               <span className="h-2 w-2 rounded-full" style={{ background: "var(--color-build)" }} />
@@ -234,7 +234,7 @@ export default function BriefPage() {
         </div>
 
         <div className="mt-10">
-          <ColHeading>The discipline: leverage everything that isn&rsquo;t the moat</ColHeading>
+          <ColHeading>The discipline: build the moat, buy everything else</ColHeading>
           <div className="mt-3 overflow-x-auto rounded-[18px] border border-line bg-card">
             <table className="w-full text-left border-collapse min-w-[640px]">
               <thead>
@@ -293,7 +293,7 @@ export default function BriefPage() {
             <p className="text-[0.94rem] text-ink-soft mt-1">
               Front is the system of engagement: omnichannel inbox (incl. WhatsApp), rules, SLAs, analytics,
               plus a <strong>Chat SDK</strong>, <strong>Core API</strong>, <strong>webhooks</strong>, and a{" "}
-              <strong>Plugin SDK</strong>. Its &ldquo;draft, then a human sends&rdquo; model <em>is</em> the
+              <strong>Plugin SDK</strong>. Its “draft, then a human sends” model <em>is</em> the
               supervised-agent boundary.
             </p>
           </Card>
@@ -358,9 +358,9 @@ Front.contextUpdates.subscribe(async (ctx) => {
 });`}</CodeBlock>
 
         <DhNote>
-          You inherit the human-in-the-loop UX for free. You don&rsquo;t invent it. Front stays the substrate;
+          You inherit the human-in-the-loop UX for free. You don’t invent it. Front stays the substrate;
           the graph, the agent logic, and the offer engine stay 100% NewCo IP. If you ever outgrow Front, you
-          lose a connector, not your product.
+          swap out a connector and keep the product.
         </DhNote>
 
         <div className="grid md:grid-cols-3 gap-5 mt-8">
@@ -382,13 +382,13 @@ Front.contextUpdates.subscribe(async (ctx) => {
         <SectionHeader
           eyebrow="Bet 2 · GDS APIs"
           title="The commercial path to API-driven inventory, made concrete."
-          lead="Accreditation, commercial standing, and volume have to be true at once. Here's the order I'd do it in, the credential that unlocks pricing, and the adapters that land it in the graph."
+          lead="Accreditation, commercial standing, and volume have to be true at once. Here’s the order I’d do it in, the credential that unlocks pricing, and the adapters that land it in the graph."
         />
 
         <div className="grid sm:grid-cols-3 gap-4 mt-10">
           {[
-            ["Host agency: pick the right one", "Affiliate under an accredited host (Ovation, Coastline, …) for IATA/ARC standing + supplier agreements on day one. Which host you choose decides your PCC access, negotiated rates, tech, and overrides, a strategic call, not a formality."],
-            ["PCC / office-id", "Your addressable identity in Amadeus/Sabre/Travelport. Configured with the right agreements, it's what makes API calls return negotiated fares, not just published ones."],
+            ["Host agency: pick the right one", "Affiliate under an accredited host (Ovation, Coastline, …) for IATA/ARC standing + supplier agreements on day one. Which host you choose decides your PCC access, negotiated rates, tech, and overrides; treat it as a strategic call."],
+            ["PCC / office-id", "Your addressable identity in Amadeus/Sabre/Travelport. Configured with the right agreements, it’s what makes API calls return negotiated fares."],
             ["NDC", "Direct carrier distribution: richer content + better economics; activate once volume justifies the integration."],
           ].map(([t, d]) => (
             <Card key={t}>
@@ -403,11 +403,11 @@ Front.contextUpdates.subscribe(async (ctx) => {
           host-agency route breaks: you borrow all three from an entity that already has them, and negotiated
           fares resolve against the office-id in the same API responses. Which host you pick (Ovation,
           Coastline, and the like) is the real lever: it sets PCC access, rate agreements, tech, and
-          commission splits. I&rsquo;d diligence hosts as a first-order decision, not a checkbox.
+          commission splits. I’d diligence hosts as a first-order decision.
         </DhNote>
 
         <div className="mt-8">
-          <ColHeading>The API surface I&rsquo;d integrate</ColHeading>
+          <ColHeading>The API surface I’d integrate</ColHeading>
           <div className="mt-3 overflow-x-auto rounded-[18px] border border-line bg-card">
             <table className="w-full text-left border-collapse min-w-[720px]">
               <thead>
@@ -471,12 +471,12 @@ await graph.upsertCapabilities(adapters.amadeus.toCapabilities(offers));`}</Code
         <div className="mt-10">
           <ColHeading>Sequencing: what unlocks what</ColHeading>
           <p className="text-[0.9rem] text-ink-soft mb-6 mt-1 max-w-[720px]">
-            Each step is a known, budgeted execution item, not a discovery problem.
+            Each step is a known, budgeted execution item.
           </p>
           <Timeline steps={COMMERCIAL_PATH} />
           <DhNote>
-            The mistake I&rsquo;d avoid: chasing enterprise Amadeus/Sabre agreements before there&rsquo;s volume
-            to justify them. Start self-service under the host&rsquo;s PCC, prove the adapter pipeline, graduate
+            The mistake I’d avoid: chasing enterprise Amadeus/Sabre agreements before there’s volume
+            to justify them. Start self-service under the host’s PCC, prove the adapter pipeline, graduate
             the contracts when the numbers are already there.
           </DhNote>
         </div>
@@ -486,8 +486,8 @@ await graph.upsertCapabilities(adapters.amadeus.toCapabilities(offers));`}</Code
       <Section id="approach">
         <SectionHeader
           eyebrow="Approach"
-          title="How I'd sequence the first 90 days."
-          lead="Not a statement of work: the order I'd build in. Graph and Front plumbing first, commercial path in parallel, one real end-to-end flow by the end."
+          title="How I’d sequence the first 90 days."
+          lead="The order I’d build in. Graph and Front plumbing first, commercial path in parallel, one real end-to-end flow by the end."
         />
         <div className="grid md:grid-cols-3 gap-5 mt-10">
           {PHASES.map((p) => (
@@ -510,7 +510,7 @@ await graph.upsertCapabilities(adapters.amadeus.toCapabilities(offers));`}</Code
 
         <div className="mt-12 grid md:grid-cols-[1.2fr_1fr] gap-5">
           <Card>
-            <ColHeading>Open questions I&rsquo;d want to talk through</ColHeading>
+            <ColHeading>Open questions I’d want to talk through</ColHeading>
             <ol className="mt-2 space-y-3">
               {AGENDA.map((a, i) => (
                 <li key={i} className="flex gap-3 text-[0.9rem] text-ink-soft">
@@ -529,8 +529,8 @@ await graph.upsertCapabilities(adapters.amadeus.toCapabilities(offers));`}</Code
               </div>
             </div>
             <p className="font-heading italic text-[1.15rem] leading-snug text-ink">
-              That&rsquo;s my read. I&rsquo;ve built both of these before, so it&rsquo;s grounded, but you know
-              NewCo better than I do. Happy to go as deep on any of it as is useful.
+              That’s my read. I’ve built both of these before, so it’s grounded, but you know
+              NewCo better than I do. Looking forward to chatting it through.
             </p>
           </Card>
         </div>

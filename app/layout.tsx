@@ -45,7 +45,7 @@ export default function RootLayout({
               · A technical point of view
             </div>
             <div className="text-[0.78rem] text-muted">
-              Confidential · Prepared for Liv · Refers to the company as &ldquo;NewCo&rdquo;
+              Confidential · Prepared for Liv · Refers to the company as “NewCo”
             </div>
           </div>
         </footer>

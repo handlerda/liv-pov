@@ -41,7 +41,7 @@ export const COMMERCIAL_PATH: TimelineStep[] = [
     phase: "Step 1",
     title: "Pick the right host agency",
     detail:
-      "Shortlist and diligence hosts (Ovation, Coastline, …), then affiliate, instead of chasing cold IATA/ARC accreditation. The host you choose sets your PCC access, rates, tech, and overrides.",
+      "Shortlist and diligence hosts (Ovation, Coastline, …) and affiliate under one; cold IATA/ARC accreditation is the slow path. The host you choose sets your PCC access, rates, tech, and overrides.",
     unlocks: "Accreditation umbrella + an entity that already clears volume.",
     kind: "build",
   },

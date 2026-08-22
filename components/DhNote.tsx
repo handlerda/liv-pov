@@ -9,7 +9,7 @@ export function DhNote({ children }: { children: ReactNode }) {
           DH
         </span>
         <span className="eyebrow" style={{ color: "var(--color-pro)" }}>
-          Where I&rsquo;d focus
+          Where I’d focus
         </span>
       </div>
       <p className="text-[0.98rem] leading-relaxed text-ink-soft">

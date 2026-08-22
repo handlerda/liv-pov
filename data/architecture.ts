@@ -1,6 +1,6 @@
 import type { Diagram } from "@/lib/types";
 
-// D4. API-first / SDK-first architecture. Consumers are SDKs & hosted pages, not a native app.
+// D4. API-first / SDK-first architecture. Consumers are SDKs & hosted pages.
 export const ARCHITECTURE_DIAGRAM: Diagram = {
   cols: 5,
   rows: 5,
@@ -30,7 +30,7 @@ export const ARCHITECTURE_DIAGRAM: Diagram = {
     // Row 4: integrations & governance
     { id: "inv", kind: "pro", col: 0, row: 4, colSpan: 2, title: "Inventory adapters", subtitle: "GDS · host-agency · NDC · aggregators  [DH]" },
     { id: "pay", kind: "ops", col: 2, row: 4, title: "Payments · contracting", subtitle: "reconciliation" },
-    { id: "risk", kind: "risk", col: 3, row: 4, colSpan: 2, title: "Supply-trust + agentic reliability", subtitle: "governed, the category's failure mode" },
+    { id: "risk", kind: "risk", col: 3, row: 4, colSpan: 2, title: "Supply-trust + agentic reliability", subtitle: "governed, the category’s failure mode" },
   ],
   edges: [
     { from: "c_web", to: "gateway" },

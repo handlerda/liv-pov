@@ -57,7 +57,7 @@ export default async function LoginPage({
 
             {hasError && (
               <p className="text-[0.85rem] text-risk font-medium">
-                That password wasn&rsquo;t right. Try again.
+                That password wasn’t right. Try again.
               </p>
             )}
 

@@ -55,7 +55,7 @@ type Card = {
 };
 
 const CARDS: Card[] = [
-  { emoji: "🍽️", accent: "#FFB020", category: "Dining", title: "Le Bernardin · Chef's Table", claimed: "88%", meta: "45,000 pts · closes 2d", primary: "Request", secondary: "Waitlist" },
+  { emoji: "🍽️", accent: "#FFB020", category: "Dining", title: "Le Bernardin · Chef’s Table", claimed: "88%", meta: "45,000 pts · closes 2d", primary: "Request", secondary: "Waitlist" },
   { emoji: "🏎️", accent: "#22C55E", category: "Sport", title: "Las Vegas GP · Paddock Club", claimed: "76%", meta: "60,000 pts · 3 left · Nov 21", primary: "Request", secondary: "Waitlist" },
   { emoji: "🎤", accent: "#B39CFF", category: "Music", title: "Sphere · Las Vegas", meta: "Invite only", locked: true },
   { emoji: "🏝️", accent: "#1A88E8", category: "Travel", title: "Villa TreVille · Positano", claimed: "41%", meta: "Group · July", primary: "Plan trip", secondary: "Save" },

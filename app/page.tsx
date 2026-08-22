@@ -67,8 +67,25 @@ const AGENDA = [
 
 export default function BriefPage() {
   return (
-    <main id="top">
-      {/* ─────────── HERO ─────────── */}
+    <>
+      {/* Mobile: this brief is desktop-first */}
+      <div className="lg:hidden min-h-screen bg-mint flex items-center justify-center px-6">
+        <div className="max-w-[360px] text-center">
+          <div className="flex items-center justify-center gap-2.5 mb-5">
+            <Mark size={34} />
+            <span className="font-heading font-bold text-[1.1rem] text-ink">Davis Handler</span>
+          </div>
+          <h1 className="font-heading font-bold text-[1.5rem] text-ink mb-3">Best viewed on desktop</h1>
+          <p className="text-[0.95rem] text-ink-soft">
+            This is a dense technical brief, with diagrams, code, and an interactive mockup. Open it on a
+            laptop or desktop for the full view.
+          </p>
+          <p className="text-[0.8rem] text-muted mt-6">Prepared for Liv · Confidential</p>
+        </div>
+      </div>
+
+      <main id="top" className="hidden lg:block">
+        {/* ─────────── HERO ─────────── */}
       <section className="bg-mint">
         <div className="mx-auto max-w-[var(--container-page)] px-5 sm:px-8 pt-14 pb-20 sm:pt-20 sm:pb-24 grid lg:grid-cols-[1.3fr_0.85fr] gap-10 lg:gap-12 items-center">
           <div>
@@ -518,6 +535,7 @@ await graph.upsertCapabilities(adapters.amadeus.toCapabilities(offers));`}</Code
           </Card>
         </div>
       </Section>
-    </main>
+      </main>
+    </>
   );
 }
